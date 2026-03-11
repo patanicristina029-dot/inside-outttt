@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside Out</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{
+    font-family:'Outfit',sans-serif;
+    margin:0;
+    /* Pink Gradient */
+    background:
+    linear-gradient(135deg, rgba(255, 105, 180, 0.85), rgba(138, 43, 226, 0.95)),
+    url("https://wallpapers.com/images/hd/inside-out-characters-emotions-headquarters-tyfh1831xcmgcbw6.jpg");
+    background-size:cover;
+    background-attachment:fixed;
+    color:white;
+    overflow-x: hidden;
+}
+
+/* Floating Stickers Background */
+.floating-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-sticker {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.2; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ADDED: Sparkles */
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* NAVBAR (YOUR ORIGINAL STRUCTURE PRESERVED) */
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-weight:700;
+    font-size:20px;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links span{
+    cursor:pointer;
+    opacity:0.8;
+    transition: 0.3s;
+}
+
+.nav-links span:hover{
+    opacity:1;
+    color: #ff69b4;
+}
+
+.search{
+    border:1px solid rgba(255,255,255,0.3);
+    padding:5px 10px;
+    border-radius:6px;
+}
+
+/* MAIN */
+main{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+    min-height: 80vh;
+    position: relative;
+    z-index: 1;
+}
+
+.page{
+    display:none;
+    animation: fadeIn 0.5s;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+/* Typing Animation */
+.typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ADDED: Marquee Text */
+.marquee-container {
+    background: rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-top: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 15s linear infinite;
+    font-size: 0.9em;
+    color: #ddd;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ENTRY LIST*/
+.post-card {
+    border:1px solid rgba(255,255,255,0.2);
+    padding:20px;
+    margin-bottom:15px;
+    background:rgba(255,255,255,0.05);
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.post-tag {
+    background: #ff69b4;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    text-transform: uppercase;
+}
+
+.post-tag.private {
+    background: #9370db;
+}
+
+.post-content {
+    font-size: 1.1em;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Keeps line breaks */
+    margin-bottom: 15px;
+}
+
+/* Music Player Styling */
+.music-player {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 4px;
+    outline: none;
+}
+
+/* WRITE PAGE */
+.write-container{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+textarea{
+    width:100%;
+    height:200px;
+    background:rgba(0,0,0,0.3);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    padding:10px;
+    resize:none;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+button{
+    padding:8px 20px;
+    background:#ff69b4;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #c71585;
+    transform: scale(1.05);
+}
+
+.sidebar{
+    border:1px solid rgba(255,255,255,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    opacity:0.5;
+    border-radius: 6px;
+}
+
+/* File Input Styling */
+.file-upload-wrapper {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px dashed rgba(255,255,255,0.3);
+    margin-bottom: 15px;
+}
+
+.file-upload-wrapper input[type="file"] {
+    color: white;
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    text-align:center;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+</style>
+</head>
+<body>
+
+<!-- Floating Stickers Container -->
+<div class="floating-container" id="floating-container"></div>
+
+<!-- NAV-->
+<nav>
+<div class="logo"></div>
+<div class="nav-links">
+<span onclick="showPage('write')">WRITE</span>
+<span onclick="showPage('home')">HOME</span>
+<span onclick="showPage('journal')">JOURNAL</span>
+<span onclick="showPage('community')">ENCOURAGEMENT</span>
+<span onclick="showPage('about')">ABOUT</span>
+</div>
+<div class="search"></div>
+</nav>
+
+<main>
+
+<!-- PAGE 1 (HOME / PUBLIC ENTRIES) -->
+<div id="home" class="page active">
+<div class="header">
+<h2 id="typing-header" class="typing-cursor">INSIDE OUT</h2>
+<p>What the world is feeling today.</p>
+<!-- ADDED: Moving Loop Text -->
+<div class="marquee-container">
+    <div class="marquee-content">
+        Your feelings are valid •  Every emotion has a purpose • You are doing better than you think • It's okay to not be okay •  Take a deep breath •
+    </div>
+</div>
+</div>
+<div id="public-feed"></div>
+</div>
+
+<!-- PAGE 2 (WRITE PAGE) -->
+<div id="write" class="page">
+<div class="write-container">
+<div>
+<textarea id="post-content" placeholder="Write your feelings..."></textarea>
+<div class="input-group">
+<input type="text" id="post-author" placeholder="Name (Optional)" style="width:100%;padding:8px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.2); color:white; border-radius: 4px;">
+</div>
+<div class="input-group">
+<label style="margin-right: 15px; cursor: pointer;">
+<input type="radio" name="postType" value="public" checked> PUBLIC
+</label>
+<label style="cursor: pointer;">
+<input type="radio" name="postType" value="private"> PRIVATE
+</label>
+</div>
+<div class="input-group">
+<label>
+<input type="checkbox" id="post-anonymous"> Anonymous
+</label>
+</div>
+<div class="file-upload-wrapper">
+<label style="font-size: 0.9em; margin-bottom: 5px; display:block;">
+ Add Background Music (Optional)
+</label>
+<input type="file" id="post-music" accept="audio/*">
+</div>
+<button onclick="createPost()">Post</button>
+</div>
+<div class="sidebar">
+ Things might seem scary, but once you dive in, they're not all that. :)
+</div>
+</div>
+</div>
+
+<!-- PAGE 3 (JOURNAL / PRIVATE ENTRIES) -->
+<div id="journal" class="page">
+<div class="header">
+<h2>Private Journal</h2>
+<p>Your thoughts, safe and sound.</p>
+</div>
+<div id="private-feed"></div>
+</div>
+
+<!-- PAGE 4 (COMMUNITY / ENCOURAGEMENT) -->
+<div id="community" class="page">
+<div class="header">
+<h2>Encouragement Space</h2>
+<p>Click the button whenever you need to be motivated.</p>
+</div>
+<div class="post-card" style="text-align:center;">
+<h3>Random Encouragement</h3>
+<p id="encouragement-text" style="font-size:18px; margin:20px 0;">You are doing better than you think.</p>
+<button onclick="generateEncouragement()">Click Here To Be Motivated</button>
+</div>
+</div>
+
+<!-- PAGE 5 (ABOUT) -->
+<div id="about" class="page">
+<h2>About Inside Out</h2>
+<p>Inside Out is a web-based platform designed to help people express their thoughts and emotions in a safe and comfortable digital space. Inspired by the idea that everyone experiences different emotions, the website allows users to write about their feelings, reflect on their experiences, and share their thoughts with others.</p>
+<p>The platform includes features such as public posts where users can share their emotions with the community, and a private journal where personal thoughts can be written safely. Users may also choose to remain anonymous and optionally add background music to their posts to better express the mood of their feelings.</p>
+<p>This website is created by Grade 10 ICT students from Cipriano P. Primicias National High School. The main reason on why this website was made is because there are people who lacks the courage to open up to someone.</p>
+</div>
+</main>
+
+<footer></footer>
+
+<!--  Firebase Integration (YOUR ORIGINAL CODE PRESERVED) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  // 1 Firebase config - replace with your actual Firebase project info
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  // 2 Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // 3 Override createPost to also save to Firebase
+  const originalCreatePost = createPost;
+  createPost = function() {
+      originalCreatePost(); // Call your original function first
+
+      // Get the last post (the one just added)
+      const lastPost = JSON.parse(localStorage.getItem('insideOutPosts'))[0];
+      db.ref('posts').push(lastPost); // Save to Firebase
+  };
+
+  // 4 Listen for real-time updates from Firebase
+  db.ref('posts').on('value', snapshot => {
+      const allPosts = snapshot.val() || {};
+      const postsArray = Object.values(allPosts);
+
+      // Sync with local storage
+      localStorage.setItem('insideOutPosts', JSON.stringify(postsArray));
+
+      // Re-render posts
+      renderPublicPosts();
+      renderPrivatePosts();
+  });
+</script>
+
+<script>
+// 1. NAVIGATION
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active")
+    })
+    document.getElementById(id).classList.add("active")
+
+    if(id === 'home') renderPublicPosts();
+    if(id === 'journal') renderPrivatePosts();
+}
+
+// 2. DATA LOGIC
+let posts = JSON.parse(localStorage.getItem('insideOutPosts')) || [];
+
+function createPost() {
+    const content = document.getElementById('post-content').value;
+    const author = document.getElementById('post-author').value;
+    const isAnonymous = document.getElementById('post-anonymous').checked;
+    const type = document.querySelector('input[name="postType"]:checked').value;
+    const musicFile = document.getElementById('post-music').files[0];
+    let musicUrl = null;
+    if(musicFile) musicUrl = URL.createObjectURL(musicFile);
+
+    if(content.trim() === "") {
+        alert("Please write something first!");
+        return;
+    }
+
+    const newPost = {
+        id: Date.now(),
+        content: content,
+        author: isAnonymous ? "Anonymous" : (author || "Guest"),
+        type: type,
+        datetime: new Date().toLocaleString(),
+        musicUrl: musicUrl
+    };
+
+    posts.unshift(newPost);
+    localStorage.setItem('insideOutPosts', JSON.stringify(posts));
+
+    // Clear inputs
+    document.getElementById('post-content').value = "";
+        document.getElementById('post-author').value = "";
+    document.getElementById('post-anonymous').checked = false;
+    document.getElementById('post-music').value = "";
+    document.querySelector('input[name="postType"][value="public"]').checked = true;
+
+    alert("Posted successfully!");
+
+    if(type === 'public') showPage('home');
+    else showPage('journal');
+}
+
+// 3. RENDER POSTS
+function renderPublicPosts() {
+    const container = document.getElementById('public-feed');
+    container.innerHTML = "";
+    const publicPosts = posts.filter(p => p.type === 'public');
+
+    if(publicPosts.length === 0) {
+        container.innerHTML = "<p style='text-align:center; opacity:0.5;'>No public posts yet. Be the first!</p>";
+        return;
+    }
+
+    publicPosts.forEach(post => {
+        let musicHTML = post.musicUrl ? `<audio controls class="music-player"><source src="${post.musicUrl}" type="audio/mpeg">Your browser does not support the audio element.</audio>` : "";
+        const postHTML = `
+            <div class="post-card">
+                <div class="post-header">
+                    <span> ${post.author}</span>
+                    <span class="post-tag">Public</span>
+                </div>
+                <div class="post-content">${post.content}</div>
+                ${musicHTML}
+                <div style="text-align:right; font-size:0.75em; color:#aaa; margin-top:5px;"> ${post.datetime}</div>
+            </div>
+        `;
+        container.innerHTML += postHTML;
+    });
+}
+
+function renderPrivatePosts() {
+    const container = document.getElementById('private-feed');
+    container.innerHTML = "";
+    const privatePosts = posts.filter(p => p.type === 'private');
+
+    if(privatePosts.length === 0) {
+        container.innerHTML = "<p style='text-align:center; opacity:0.5;'>Your journal is empty.</p>";
+        return;
+    }
+
+    privatePosts.forEach(post => {
+        let musicHTML = post.musicUrl ? `<audio controls class="music-player"><source src="${post.musicUrl}" type="audio/mpeg">Your browser does not support the audio element.</audio>` : "";
+        const postHTML = `
+            <div class="post-card">
+                <div class="post-header">
+                    <span> ${post.author}</span>
+                    <span class="post-tag private">Private</span>
+                </div>
+                <div class="post-content">${post.content}</div>
+                ${musicHTML}
+                <div style="text-align:right; font-size:0.75em; color:#aaa; margin-top:5px;"> ${post.datetime}</div>
+            </div>
+        `;
+        container.innerHTML += postHTML;
+    });
+}
+
+// 4. INITIALIZE
+document.addEventListener('DOMContentLoaded', () => {
+    renderPublicPosts();
+    renderPrivatePosts();
+    startTypingEffect();
+    createSparkles();
+});
+
+// 5. ENCOURAGEMENT
+const encouragements = [
+"You are stronger than the challenges you face.",
+"Take a deep breath. You're doing great.",
+"Every small step forward matters.",
+"You deserve kindness, even from yourself.",
+"It's okay to rest. Progress is still progress.",
+"Your feelings are valid.",
+"Tomorrow is another chance to begin again.",
+"You are not alone in what you feel.",
+"Even storms run out of rain.",
+"You've survived 100% of your hardest days.",
+"It might take a while, but one day, you'll meet people who will read you for who you are",
+"The beginning is what matters",
+"Things might seem scary, but once you dive in, they're not all that",
+];
+
+function generateEncouragement(){
+    const random = Math.floor(Math.random() * encouragements.length);
+    document.getElementById("encouragement-text").innerText = encouragements[random];
+}
+
+// 6. TYPING EFFECT FOR HEADER
+function startTypingEffect() {
+    const header = document.getElementById('typing-header');
+    const text = header.innerText;
+    header.innerText = '';
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            header.innerText += text.charAt(i);
+            i++;
+            setTimeout(type, 100);
+        }
+    }
+    type();
+}
+
+// 7. FLOATING STICKERS GENERATOR
+const stickers = ['', '', '', '', '', '', '', '', '', ''];
+const container = document.getElementById('floating-container');
+
+function createSticker() {
+    const sticker = document.createElement('div');
+    sticker.classList.add('floating-sticker');
+    sticker.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+
+    // Random positioning
+    sticker.style.left = Math.random() * 100 + 'vw';
+    sticker.style.animationDuration = (Math.random() * 10 + 10) + 's';
+    sticker.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+
+    container.appendChild(sticker);
+
+    // Remove after animation
+    setTimeout(() => {
+        sticker.remove();
+    }, 20000);
+}
+
+// Create a new sticker every 1.5 seconds
+setInterval(createSticker, 1500);
+
+// 8. SPARKLES GENERATOR
+function createSparkles() {
+    for(let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.top = Math.random() * 100 + 'vh';
+        sparkle.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(sparkle);
+    }
+}
+
+</script>
+
+<!--  Original Firebase Module Script (Preserved) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCFgp6jzsKFwDGg83r7GVz4dOGTdwvFEAU",
+  authDomain: "inside-out-61d76.firebaseapp.com",
+  projectId: "inside-out-61d76",
+  storageBucket: "inside-out-61d76.firebasestorage.app",
+  messagingSenderId: "542588558285",
+  appId: "1:542588558285:web:0acb7ee88b9b2b4e3fc284",
+  measurementId: "G-VMN4F755B1"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+</script>
+</body>
+</html>
